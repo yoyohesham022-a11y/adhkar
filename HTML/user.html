@@ -1,0 +1,221 @@
+ <!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.aladhan.com https://*.supabase.co; upgrade-insecure-requests">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>أذكار | يومك</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/user.css?v=glass8">
+</head>
+<body>
+    <header class="head" id="head">
+        <a class="brand" href="user.html" aria-label="أذكار، الصفحة الرئيسية">
+            <span class="brand-mark"><i class="fa-solid fa-moon"></i></span>
+            <span class="brand-copy">
+                <strong>أذكار</strong>
+                <small>رفيقك اليومي للذكر والقرآن</small>
+            </span>
+        </a>
+        <div class="header-actions">
+            <div id="userIc" aria-label="حسابك"></div>
+            <button class="theme-toggle" id="toggleBtn" type="button" aria-label="شغّل الوضع الليلي">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="mainPart" id="main">
+        <section class="welcome-card" aria-labelledby="welcomeTitle">
+            <div class="welcome-copy">
+                <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> يومك مع أذكار</span>
+                <h1 id="welcomeTitle">أهلاً بيك</h1>
+                <p>خطوات بسيطة من الذكر والقرآن تخلي يومك أحلى.</p>
+            </div>
+            <div class="clock-card" aria-live="off">
+                <span class="clock-label">الساعة دلوقتي</span>
+                <strong id="currentTime" aria-label="الوقت الحالي">--:-- --</strong>
+                <span id="currentDate">—</span>
+            </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="لوحة يومك">
+            <article class="card dhikr-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">دقيقة هدوء</span>
+                        <h2>ذكر اليوم</h2>
+                    </div>
+                    <button class="icon-button" id="nextDhikr" type="button" aria-label="اعرض ذكر تاني" title="ذكر تاني">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="quote-content" aria-live="polite">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p id="dhikrText">جارٍ تحميل الأذكار...</p>
+                    <span class="quote-category" id="dhikrCategory">أذكار من حصن المسلم</span>
+                </div>
+                <div class="dhikr-footer">
+                    <span class="source-note" id="dhikrSource">يتجدد الذكر كل دقيقة</span>
+                    <button class="primary-button" id="dhikrDone" type="button">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        خلصت الذكر
+                    </button>
+                </div>
+            </article>
+
+            <article class="card activity-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">إنجازات اليوم</span>
+                        <h2>ملخص يومك</h2>
+                    </div>
+                    <span class="live-badge"><span></span> اليوم</span>
+                </div>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <span class="metric-icon dhikr-icon"><i class="fa-solid fa-hands-praying" aria-hidden="true"></i></span>
+                        <span class="metric-label">مرات الذكر</span>
+                        <strong id="dhikrCount">0</strong>
+                        <span class="metric-goal">هدفك ٣٣</span>
+                        <div class="progress-track"><span id="dhikrProgress"></span></div>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-icon quran-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                        <span class="metric-label">صفحات قرأتها</span>
+                        <strong id="quranCount">0</strong>
+                        <span class="metric-goal">هدفك ٥</span>
+                        <div class="progress-track"><span id="quranProgress"></span></div>
+                    </div>
+                </div>
+                <div class="activity-chart">
+                    <div class="chart-heading">
+                        <span>نشاطك آخر أسبوع</span>
+                        <span class="chart-caption">آخر ٧ أيام</span>
+                    </div>
+                    <div class="chart-bars" id="activityChart" role="img" aria-label="رسم بياني لنشاطك آخر أسبوع"></div>
+                </div>
+                <div class="quick-actions">
+                    <button class="secondary-button" id="quranPageBtn" type="button">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i> قرأت صفحة من القرآن
+                    </button>
+                </div>
+            </article>
+
+            <article class="card tasks-card">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">واحدة واحدة</span>
+                        <h2>مهام اليوم</h2>
+                    </div>
+                    <span class="task-summary" id="taskSummary">٠ / ٠</span>
+                </div>
+                <form class="task-form" id="taskForm">
+                    <label class="sr-only" for="taskInput">أضف عادة أو مهمة</label>
+                    <input id="taskInput" name="task" type="text" maxlength="80" placeholder="أضف عادة أو مهمة..." autocomplete="off" required>
+                    <button class="add-task-button" type="submit" aria-label="أضف مهمة">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    </button>
+                </form>
+                <ul class="task-list" id="taskList"></ul>
+                <p class="task-hint">ابدأ باللي تقدر عليه، واحدة واحدة.</p>
+            </article>
+
+            <article class="card reminder-card" aria-labelledby="reminderTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">على مواعيدك</span>
+                        <h2 id="reminderTitle">تذكيرات الذكر</h2>
+                    </div>
+                    <span class="reminder-icon" aria-hidden="true"><i class="fa-regular fa-bell"></i></span>
+                </div>
+                <div class="reminder-settings">
+                    <label class="reminder-toggle" for="remindersEnabled">
+                        <input id="remindersEnabled" type="checkbox">
+                        <span><strong>فعّل تذكيرين كل يوم</strong><small>إشعار صباحي ومسائي على جهازك</small></span>
+                    </label>
+                    <div class="reminder-times">
+                        <label for="morningReminderTime">تذكير الصباح<input id="morningReminderTime" type="time" value="05:00" disabled></label>
+                        <label for="eveningReminderTime">تذكير المساء<input id="eveningReminderTime" type="time" value="21:00" disabled></label>
+                    </div>
+                </div>
+                <p class="reminder-status" id="reminderStatus" role="status" aria-live="polite">الموعد الافتراضي: ٥ صباحًا و٩ مساءً.</p>
+                <p class="reminder-note">الإشعارات المحلية تحتاج الصفحة مفتوحة. لإشعارات الخلفية، اربط Supabase من إعدادات الحساب وفعّلها هناك.</p>
+            </article>
+
+            <article class="card prayer-card" aria-labelledby="prayerTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">على توقيت مدينتك</span>
+                        <h2 id="prayerTitle">مواقيت الصلاة</h2>
+                    </div>
+                    <span class="prayer-card-icon" aria-hidden="true"><i class="fa-solid fa-mosque"></i></span>
+                </div>
+                <div class="prayer-controls">
+                    <label class="sr-only" for="prayerCity">اختر مدينتك</label>
+                    <select id="prayerCity">
+                        <option value="custom" disabled>موقعي الحالي</option>
+                        <option value="Cairo">القاهرة</option>
+                        <option value="Alexandria">الإسكندرية</option>
+                        <option value="Giza">الجيزة</option>
+                        <option value="Mansoura">المنصورة</option>
+                        <option value="Tanta">طنطا</option>
+                        <option value="Port Said">بورسعيد</option>
+                        <option value="Ismailia">الإسماعيلية</option>
+                        <option value="Aswan">أسوان</option>
+                    </select>
+                    <button class="location-button" id="useCurrentLocation" type="button">
+                        <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                        موقعي
+                    </button>
+                </div>
+                <p class="privacy-hint">تحديد الموقع اختياري. عند السماح به، تُرسل إحداثياتك إلى خدمة مواقيت الصلاة لحساب المواعيد. يمكنك اختيار المدينة يدويًا بدلًا من ذلك.</p>
+                <ul class="prayer-list" id="prayerList" aria-label="مواعيد الصلوات الخمس"></ul>
+                <p class="prayer-status" id="prayerStatus" role="status" aria-live="polite">جارٍ تحميل مواقيت الصلاة...</p>
+                <button class="retry-prayers" id="retryPrayerTimes" type="button" hidden>أعد تحميل المواقيت</button>
+            </article>
+
+            <article class="card challenge-card" aria-labelledby="challengeTitle">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">خطوة صغيرة كل يوم</span>
+                        <h2 id="challengeTitle">تحدّي اليوم</h2>
+                    </div>
+                    <span class="challenge-icon" id="challengeIcon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+                </div>
+                <span class="challenge-category" id="challengeCategory">تحدّي اليوم</span>
+                <h3 id="challengeName">جارٍ اختيار التحدّي...</h3>
+                <p id="challengeDescription">خطوة بسيطة في الذكر أو الصلاة أو القرآن.</p>
+                <button class="primary-button challenge-button" id="completeChallenge" type="button">
+                    أنجزت التحدي
+                </button>
+                <p class="challenge-status" id="challengeStatus" role="status" aria-live="polite"></p>
+            </article>
+        </section>
+        <p class="storage-status" id="dashboardStorageStatus" role="status" aria-live="polite"></p>
+    </main>
+
+    <div class="notFound" id="accountPrompt" hidden>
+        <span class="prompt-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+        <h1>اعمل حسابك الأول</h1>
+        <p>سجّل حسابك عشان تحفظ أذكارك وتتابع عاداتك كل يوم.</p>
+        <button id="returnAcc" type="button">اعمل حساب</button>
+    </div>
+
+    <script src="../JS/script.js?v=motion5"></script>
+    <script src="../JS/supabase-config.js?v=cloud1"></script>
+    <script src="../JS/cloud.js?v=cloud7"></script>
+    <script src="../JS/user.js?v=profile7"></script>
+    <script src="../JS/pwa.js?v=pwa3"></script>
+</body>
+</html>

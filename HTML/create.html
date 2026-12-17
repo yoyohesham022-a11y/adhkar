@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.aladhan.com; upgrade-insecure-requests">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>أذكار | اعمل حسابك</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/create.css?v=auth7">
+</head>
+<body>
+    <header class="head">
+        <a class="brand" href="index.html" aria-label="العودة إلى الرئيسية">
+            <span class="brand-mark"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+            <span class="brand-copy"><strong>أذكار</strong><small>رفيقك اليومي للذكر والقرآن</small></span>
+        </a>
+        <div class="header-actions">
+            <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> الرئيسية</a>
+            <button class="theme-toggle" id="toggleBtn" type="button" aria-label="شغّل الوضع الليلي">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="create-page">
+        <section class="container" id="container">
+            <div class="create">
+                <div class="hello">
+                    <span class="welcome-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
+                    <h1>أهلاً بيك</h1>
+                    <p>ابدأ بخطوة صغيرة تخلي يومك أهدى.</p>
+                </div>
+                <div class="auth-panel">
+                    <div class="auth-tabs" role="tablist" aria-label="حساب جديد أو تسجيل الدخول">
+                        <button class="auth-tab is-active" id="createTab" type="button" role="tab" aria-selected="true" aria-controls="createForm">
+                            حساب جديد
+                        </button>
+                        <button class="auth-tab" id="signInTab" type="button" role="tab" aria-selected="false" aria-controls="signInForm">
+                            تسجيل الدخول
+                        </button>
+                    </div>
+
+                    <form class="createForm auth-form" id="createForm" role="tabpanel" aria-labelledby="createTab">
+                        <div class="form-heading">
+                            <span class="eyebrow">مكانك في انتظارك</span>
+                            <h2>اعمل حسابك</h2>
+                        </div>
+                        <div class="inputBox">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <input type="text" id="name" name="name" placeholder=" " maxlength="12" autocomplete="name" required>
+                            <label for="name">اسمك</label>
+                        </div>
+                        <div class="inputBox">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="email" name="email" placeholder=" " maxlength="30" autocomplete="email" required>
+                            <label for="email">الإيميل</label>
+                        </div>
+                        <div class="inputBox">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <input type="password" id="pass" name="password" placeholder=" " minlength="8" maxlength="64" autocomplete="new-password" required>
+                            <label for="pass">كلمة المرور</label>
+                        </div>
+                        <p class="form-hint">٨ أحرف على الأقل، بينها رقم. الحساب محفوظ على هذا الجهاز؛ لا تستخدم كلمة مرور مهمة هنا.</p>
+                        <p class="auth-status" id="createStatus" role="status" aria-live="polite"></p>
+                        <button type="submit" class="submitBtn">أنشئ حسابًا <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    </form>
+
+                    <form class="createForm auth-form" id="signInForm" role="tabpanel" aria-labelledby="signInTab" hidden>
+                        <div class="form-heading">
+                            <span class="eyebrow">رجوعك سهل</span>
+                            <h2>سجّل دخولك</h2>
+                        </div>
+                        <div class="inputBox">
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="signInEmail" name="email" placeholder=" " maxlength="30" autocomplete="email" required>
+                            <label for="signInEmail">الإيميل</label>
+                        </div>
+                        <div class="inputBox">
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <input type="password" id="signInPassword" name="password" placeholder=" " maxlength="64" autocomplete="current-password" required>
+                            <label for="signInPassword">كلمة المرور</label>
+                        </div>
+                        <p class="auth-status" id="signInStatus" role="status" aria-live="polite"></p>
+                        <button type="submit" class="submitBtn">تسجيل الدخول <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../JS/script.js?v=motion5"></script>
+    <script src="../JS/create.js?v=auth7"></script>
+    <script src="../JS/pwa.js?v=pwa3"></script>
+</body>
+</html>

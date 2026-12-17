@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.aladhan.com; upgrade-insecure-requests">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>أذكار | رفيقك اليومي</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/style.css?v=glass15">
+</head>
+<body>
+    <header class="head" id="head">
+        <a class="brand" href="index.html" aria-label="أذكار، الصفحة الرئيسية">
+            <span class="brand-mark"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+            <span class="brand-copy">
+                <strong>أذكار</strong>
+                <small>رفيقك اليومي للذكر والقرآن</small>
+            </span>
+        </a>
+        <nav class="navbar" aria-label="التنقل الرئيسي">
+            <a href="#home">الرئيسية</a>
+            <a href="#quran">القرآن الكريم</a>
+            <a href="#adhkar">الأذكار</a>
+            <a href="#about">عن التطبيق</a>
+        </nav>
+        <div class="header-actions">
+            <div id="homeAccountControl">
+                <a class="account-link" id="createAccBtn" href="create.html" aria-label="اعمل حساب">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    <span>ابدأ دلوقتي</span>
+                </a>
+            </div>
+            <button class="theme-toggle" id="toggleBtn" type="button" aria-label="شغّل الوضع الليلي">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome" id="home">
+            <span class="eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> لحظة هدوء ليك كل يوم</span>
+            <h1>خلّي للذكر مكان في يومك</h1>
+            <p>أذكار الصباح والمساء، وآيات من القرآن، ومساحة بسيطة تساعدك تلتزم بعادات يومية طيبة.</p>
+            <a class="btn" href="create.html">ابدأ رحلتك دلوقتي <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+            <a class="install-anchor" href="#download">ثبّت التطبيق على جهازك <i class="fa-solid fa-download" aria-hidden="true"></i></a>
+        </section>
+
+        <section class="whyUs section-shell" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">على الهادي</span>
+                <h2>رفيقك لعادات يومية أحلى</h2>
+            </div>
+            <div class="whyUs-container">
+                <article class="feature-card">
+                    <span class="feature-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                    <h3>خفيف وسهل</h3>
+                    <p>كل اللي محتاجه قدامك، من غير خطوات كتير ولا تعقيد.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                    <h3>خصوصيتك مهمة</h3>
+                    <p>نشاطك ومهامك محفوظة على جهازك، عشان ترجع لها وقت ما تحب.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+                    <h3>واحدة واحدة</h3>
+                    <p>تابع تقدمك وشجّع نفسك على المداومة على الذكر وقراءة القرآن.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section section-shell" id="quran">
+            <div class="section-heading">
+                <span class="eyebrow">آيات تريح القلب</span>
+                <h2>آيات من القرآن الكريم</h2>
+            </div>
+            <div class="content-grid">
+                <article class="content-card">
+                    <p class="arabic-text">يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَءَامِنُواْ بِرَسُولِهِۦ يُؤۡتِكُمۡ كِفۡلَيۡنِ مِن رَّحۡمَتِهِۦ وَيَجۡعَل لَّكُمۡ نُورٗا تَمۡشُونَ بِهِۦ وَيَغۡفِرۡ لَكُمۡۚ وَٱللَّهُ غَفُورٞ رَّحِيمٞ ٢٨</p>
+                    <span class="verse-reference">سورة الحديد · الآية ٢٨</span>
+                </article>
+                <article class="content-card">
+                    <p class="arabic-text">ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۖ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ ٢٥٥</p>
+                    <span class="verse-reference">سورة البقرة · الآية ٢٥٥</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section section-shell" id="adhkar">
+            <div class="section-heading">
+                <span class="eyebrow">لحظات ذكر</span>
+                <h2>من أذكار الصباح والمساء</h2>
+            </div>
+            <div class="content-grid">
+                <article class="content-card">
+                    <p class="arabic-text">بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.</p>
+                    <span class="verse-reference">سورة الإخلاص</span>
+                </article>
+                <article class="content-card">
+                    <p class="arabic-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</p>
+                    <span class="verse-reference">من أذكار الصباح والمساء</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="ready section-shell">
+            <span class="eyebrow">ابدأ بخطوة صغيرة</span>
+            <h2>خلّي الذكر عادة حلوة</h2>
+            <p>اعمل حسابك وتابع أذكارك وقراءتك ومهامك كل يوم.</p>
+            <a href="create.html" class="btn">اعمل حسابك <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
+        </section>
+
+        <section class="download-section section-shell" id="download" aria-labelledby="downloadTitle">
+            <div class="download-copy">
+                <span class="eyebrow"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> معاك في كل مكان</span>
+                <h2 id="downloadTitle">النسخة المناسبة لجهازك</h2>
+                <p class="download-intro">بنحدد نوع النظام والمتصفح على جهازك من غير ما نبعت بياناته لأي مكان، ونرشّح لك طريقة تثبيت نسخة الويب.</p>
+                <div class="device-summary" aria-live="polite" aria-atomic="true">
+                    <span class="device-summary-icon" id="deviceIcon" aria-hidden="true"><i class="fa-solid fa-laptop"></i></span>
+                    <span class="device-summary-copy">
+                        <strong id="detectedSystem">جارٍ تحديد نظام جهازك...</strong>
+                        <small id="detectedBrowser">الفحص بيتم على جهازك فقط</small>
+                    </span>
+                    <span class="device-badge" id="deviceBadge">تحديد تلقائي</span>
+                </div>
+                <p class="device-recommendation" id="deviceRecommendation" role="status">
+                    التثبيت متاح حسب النظام والمتصفح، وممكن تختار نظامًا يدويًا لو نتيجة الفحص مش دقيقة.
+                </p>
+                <label class="platform-picker-label" for="platformOverride">النظام اللي عايز تعرف طريقة تثبيته</label>
+                <select class="platform-picker" id="platformOverride">
+                    <option value="auto">استخدم النظام المكتشف</option>
+                    <option value="android">Android 12 أو أحدث</option>
+                    <option value="ios">iOS / iPadOS 18 أو أحدث</option>
+                    <option value="windows8">Windows 8 / 8.1</option>
+                    <option value="windows">Windows 10 / 11</option>
+                    <option value="macos">macOS Sequoia أو أحدث</option>
+                    <option value="linux">Linux</option>
+                </select>
+                <button class="install-button" id="installAppButton" type="button">
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span data-install-label>طريقة التثبيت</span>
+                </button>
+                <p class="install-status" id="installStatus" role="status" aria-live="polite">
+                    التثبيت متاح بعد فتح الموقع المنشور برابط HTTPS.
+                </p>
+                <p class="download-note download-disclaimer">دي نسخة ويب قابلة للتثبيت؛ لسه مفيش ملفات APK أو EXE أو IPA مستقلة جاهزة.</p>
+                <p class="platform-picker-hint">اختيار نظام تاني بيغيّر الإرشادات بس؛ التثبيت بيكون على الجهاز اللي فاتح عليه الموقع.</p>
+            </div>
+            <div class="download-details">
+                <ul class="platform-list">
+                    <li class="platform-card" data-platform="android">
+                        <span class="platform-icon android-icon" aria-hidden="true"><i class="fa-brands fa-android"></i></span>
+                        <span class="platform-copy"><strong>Android</strong><small>Chrome أو Edge · تثبيت نسخة الويب</small></span>
+                    </li>
+                    <li class="platform-card" data-platform="ios">
+                        <span class="platform-icon apple-icon" aria-hidden="true"><i class="fa-brands fa-apple"></i></span>
+                        <span class="platform-copy"><strong>iPhone وiPad</strong><small>Safari · مشاركة ثم إضافة إلى الشاشة الرئيسية</small></span>
+                    </li>
+                    <li class="platform-card" data-platform="windows">
+                        <span class="platform-icon windows-icon" aria-hidden="true"><i class="fa-brands fa-windows"></i></span>
+                        <span class="platform-copy"><strong>Windows 10 و11</strong><small>Chrome أو Edge · تثبيت التطبيق</small></span>
+                    </li>
+                    <li class="platform-card" data-platform="windows8">
+                        <span class="platform-icon windows-icon" aria-hidden="true"><i class="fa-brands fa-windows"></i></span>
+                        <span class="platform-copy"><strong>Windows 8 و8.1</strong><small>غير مدعوم للتثبيت حاليًا؛ مفيش رابط تنزيل</small></span>
+                    </li>
+                    <li class="platform-card" data-platform="macos">
+                        <span class="platform-icon apple-icon" aria-hidden="true"><i class="fa-brands fa-apple"></i></span>
+                        <span class="platform-copy"><strong>macOS</strong><small>Safari · إضافة إلى Dock، أو Chrome وEdge</small></span>
+                    </li>
+                    <li class="platform-card" data-platform="linux">
+                        <span class="platform-icon linux-icon" aria-hidden="true"><i class="fa-brands fa-linux"></i></span>
+                        <span class="platform-copy"><strong>Linux</strong><small>Chrome أو Edge · تثبيت نسخة الويب</small></span>
+                    </li>
+                </ul>
+                <p class="download-note platform-privacy">الفحص بيستخدم معلومات النظام والمتصفح المتاحة محليًا؛ مش بنجمع مواصفات جهازك ولا بنبعتها لسيرفر.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="index.html">
+            <span class="brand-mark"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+            <span class="brand-copy"><strong>أذكار</strong><small>للذكر والقرآن الكريم</small></span>
+        </a>
+        <p>© ٢٠٢٦ أذكار · جعل الله أيامكم عامرة بذكره</p>
+    </footer>
+
+    <script src="../JS/script.js?v=motion5"></script>
+    <script src="../JS/home.js?v=home14"></script>
+    <script src="../JS/pwa.js?v=pwa3"></script>
+</body>
+</html>

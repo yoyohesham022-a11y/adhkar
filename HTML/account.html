@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.aladhan.com https://*.supabase.co; upgrade-insecure-requests">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>أذكار | إعدادات الحساب</title>
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/account.css?v=account13">
+</head>
+<body>
+    <header class="head">
+        <a class="brand" href="index.html" aria-label="ارجع للصفحة الرئيسية">
+            <span class="brand-mark"><i class="fa-solid fa-moon" aria-hidden="true"></i></span>
+            <span class="brand-copy"><strong>أذكار</strong><small>رفيقك اليومي للذكر والقرآن</small></span>
+        </a>
+        <div class="header-actions">
+            <a class="back-link" href="user.html"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> يومي</a>
+            <button class="theme-toggle" id="toggleBtn" type="button" aria-label="شغّل الوضع الليلي">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="account-page" id="accountPage" hidden>
+        <section class="account-hero">
+            <span class="hero-icon"><i class="fa-solid fa-user-gear" aria-hidden="true"></i></span>
+            <div>
+            <span class="eyebrow">مساحتك الخاصة</span>
+            <h1>إعدادات حسابك</h1>
+            <p>عدّل بياناتك أو بدّل لحساب تاني على الجهاز ده.</p>
+            </div>
+        </section>
+
+        <div class="account-grid">
+            <section class="glass-panel profile-panel" aria-labelledby="profileTitle">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">بياناتك</span>
+                        <h2 id="profileTitle">معلومات حسابك</h2>
+                    </div>
+                    <span class="panel-icon"><i class="fa-regular fa-id-card" aria-hidden="true"></i></span>
+                </div>
+
+                <div class="avatar-editor">
+                    <div class="avatar-preview" id="avatarPreview" aria-label="الصورة الشخصية"></div>
+                    <div class="avatar-actions">
+                        <strong>صورتك الشخصية</strong>
+                        <span>اختر صورة من جهازك</span>
+                        <label class="upload-button" for="avatarInput">
+                            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+                            غيّر الصورة
+                        </label>
+                        <input id="avatarInput" type="file" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <form id="profileForm" class="profile-form">
+                    <label for="nameInput">اسمك</label>
+                    <input id="nameInput" name="name" type="text" maxlength="24" autocomplete="name" required>
+                    <label for="emailInput">الإيميل</label>
+                    <input id="emailInput" name="email" type="email" readonly>
+                    <button class="save-button" type="submit">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        احفظ التغييرات
+                    </button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+
+                <div class="danger-zone">
+                    <div>
+                        <strong>حذف الحساب</strong>
+                        <p>اختر الاحتفاظ ببياناتك للعودة إليها لاحقًا، أو حذفها نهائيًا من الجهاز.</p>
+                    </div>
+                    <button class="delete-account-button" id="deleteAccountButton" type="button">
+                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                        حذف الحساب
+                    </button>
+                </div>
+            </section>
+
+            <section class="glass-panel switch-panel" aria-labelledby="switchTitle">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">على الجهاز ده</span>
+                        <h2 id="switchTitle">بدّل بين حساباتك</h2>
+                    </div>
+                    <span class="account-count" id="accountCount">٠ حساب</span>
+                </div>
+                <p class="panel-description">اختر الحساب الذي تريد متابعة يومك منه.</p>
+                <ul class="account-list" id="accountList" aria-label="حساباتك المحفوظة"></ul>
+                <a class="add-account-link" href="create.html">
+                    <span class="add-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                    <span><strong>أضف حسابًا آخر</strong><small>أنشئ حسابًا جديدًا على هذا الجهاز</small></span>
+                    <i class="fa-solid fa-arrow-left add-arrow" aria-hidden="true"></i>
+                </a>
+            </section>
+        </div>
+
+        <section class="glass-panel cloud-sync-panel" id="cloudSyncPanel" aria-labelledby="cloudSyncTitle">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">اختياري وآمن</span>
+                    <h2 id="cloudSyncTitle">مزامنة بين أجهزتك</h2>
+                </div>
+                <span class="panel-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></span>
+            </div>
+            <p class="panel-description">اربط حساب Supabase لمزامنة التقدم. حساب الموقع المحلي يفضل منفصل، وكلمة مروره ما بتتبعتش للسحابة.</p>
+            <p class="cloud-connected-label" id="cloudConnectedLabel">غير متصل</p>
+            <form class="cloud-auth-form" id="cloudAuthForm">
+                <label for="cloudEmail">إيميل حساب المزامنة</label>
+                <input id="cloudEmail" type="email" maxlength="254" autocomplete="email" required>
+                <label for="cloudPassword">كلمة مرور حساب المزامنة</label>
+                <input id="cloudPassword" type="password" minlength="8" maxlength="128" autocomplete="current-password" required>
+                <div class="cloud-auth-actions">
+                    <button class="save-button" id="cloudSignUpButton" type="submit">أنشئ حساب مزامنة</button>
+                    <button class="cloud-secondary-button" id="cloudSignInButton" type="button">سجّل الدخول</button>
+                </div>
+                <small>استخدم كلمة مرور خاصة بالمزامنة، ولا تعِد استخدام كلمة مرور مهمة.</small>
+            </form>
+            <div class="cloud-actions">
+                <button class="cloud-secondary-button" id="cloudUploadButton" type="button" disabled>ارفع بيانات هذا الجهاز</button>
+                <button class="cloud-secondary-button" id="cloudRestoreButton" type="button" disabled>استعد نسخة السحابة</button>
+                <button class="cloud-secondary-button" id="cloudRefreshButton" type="button" disabled>حدّث حالة المزامنة</button>
+                <button class="cloud-secondary-button" id="cloudSignOutButton" type="button" hidden>تسجيل الخروج من المزامنة</button>
+            </div>
+            <p class="backup-status" id="cloudSyncStatus" role="status" aria-live="polite"></p>
+            <div class="push-settings">
+                <div>
+                    <strong>تذكيرات حتى لو الموقع مقفول</strong>
+                    <p>تحتاج HTTPS، إذن الإشعارات، ومشروع Supabase مضبوط. لازم تكون تذكيرات الصباح والمساء مفعّلة في لوحة يومك.</p>
+                </div>
+                <div class="push-actions">
+                    <button class="cloud-secondary-button" id="enablePushButton" type="button">فعّل إشعارات الخلفية</button>
+                    <button class="cloud-secondary-button" id="disablePushButton" type="button" hidden>أوقف إشعارات هذا الجهاز</button>
+                </div>
+            </div>
+            <p class="backup-status" id="pushStatus" role="status" aria-live="polite"></p>
+            <div class="cloud-danger-zone">
+                <div>
+                    <strong>حذف حساب المزامنة</strong>
+                    <p>ده بيمسح حساب Supabase وتقدمه واشتراكات الإشعارات السحابية نهائيًا. بيانات الحساب المحلي على الجهاز مش هتتمسح.</p>
+                </div>
+                <button class="delete-account-button" id="deleteCloudAccountButton" type="button" hidden>حذف حساب المزامنة</button>
+            </div>
+        </section>
+
+        <section class="glass-panel backup-panel" aria-labelledby="backupTitle">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">بياناتك في أمان</span>
+                    <h2 id="backupTitle">نسخة احتياطية لحسابك</h2>
+                </div>
+                <span class="panel-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></span>
+            </div>
+            <p class="panel-description">صدّر تقدمك ومهامك، أو استعد نسخة سابقة بعد معاينتها. كلمة المرور لا تدخل في النسخة.</p>
+            <div class="backup-actions">
+                <button class="backup-action" id="exportPlainBackup" type="button">
+                    <i class="fa-solid fa-file-export" aria-hidden="true"></i>
+                    <span><strong>نسخة JSON</strong><small>ملف مقروء؛ احفظه في مكان آمن</small></span>
+                </button>
+                <button class="backup-action encrypted-backup" id="exportEncryptedBackup" type="button">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    <span><strong>نسخة مشفّرة</strong><small>افتحها بكلمة مرور تختارها</small></span>
+                </button>
+                <button class="backup-action import-backup" id="importBackupButton" type="button">
+                    <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+                    <span><strong>استعادة نسخة</strong><small>تأكد من الحساب قبل الاستعادة</small></span>
+                </button>
+                <input id="backupFileInput" type="file" accept=".json,application/json" hidden>
+            </div>
+            <p class="backup-scope-note">النسخة تشمل التقدم والمهام وتفضيلات التذكير، ولا تشمل كلمات المرور أو بيانات الموقع الجغرافي.</p>
+            <p class="cloud-sync-note"><i class="fa-solid fa-cloud" aria-hidden="true"></i> النسخ الاحتياطي للبيانات المحلية متاح دائمًا. المزامنة السحابية اختيارية وتحتاج إعداد مشروع Supabase.</p>
+            <p class="backup-status" id="backupStatus" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <section class="account-prompt glass-panel" id="accountPrompt" hidden>
+        <span class="prompt-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span>
+        <h1>اعمل حسابك الأول</h1>
+        <p>اعمل حساب عشان تحفظ بياناتك وتبدّل بين حساباتك.</p>
+        <a href="create.html" class="save-button">اعمل حساب</a>
+    </section>
+
+    <dialog class="delete-dialog" id="deleteAccountDialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDescription">
+        <div class="delete-dialog-content">
+            <button class="delete-dialog-close" id="cancelDeleteTop" type="button" aria-label="إلغاء حذف الحساب">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <span class="delete-dialog-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></span>
+            <span class="eyebrow">قبل ما تمشي</span>
+            <h2 id="deleteDialogTitle">تحب تحتفظ ببيانات الحساب؟</h2>
+            <p id="deleteDialogDescription">اختر ما إذا كنت تريد العودة إلى الحساب لاحقًا. حذف الحساب المحلي يمسح بيانات هذا الجهاز فقط؛ احذف حساب المزامنة منفصلًا من قسمه إذا أردت إزالة بيانات السحابة أيضًا.</p>
+            <button class="delete-choice archive-choice" type="button" data-delete-mode="archive">
+                <span class="delete-choice-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></span>
+                <span><strong>أيوه، احتفظ ببياناتي</strong><small>هنأرشف الحساب ومش هيظهر في القائمة لحد ما تسجّل دخولك.</small></span>
+                <i class="fa-solid fa-arrow-left choice-arrow" aria-hidden="true"></i>
+            </button>
+            <button class="delete-choice permanent-choice" type="button" data-delete-mode="permanent">
+                <span class="delete-choice-icon"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span>
+                <span><strong>لأ، امسح بياناتي نهائيًا</strong><small>هيتمسح الحساب وتقدّمك المحفوظ على الجهاز، ومش هتقدر تسترجعهم.</small></span>
+                <i class="fa-solid fa-arrow-left choice-arrow" aria-hidden="true"></i>
+            </button>
+            <button class="dialog-cancel" id="cancelDeleteButton" type="button">رجوع من غير حذف</button>
+        </div>
+    </dialog>
+
+    <dialog class="backup-dialog" id="backupDialog" aria-labelledby="backupDialogTitle" aria-describedby="backupDialogDescription">
+        <form class="backup-dialog-content" id="backupDialogForm">
+            <button class="delete-dialog-close" id="cancelBackupTop" type="button" aria-label="إغلاق النافذة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <span class="backup-dialog-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="eyebrow">تحكم كامل في بياناتك</span>
+            <h2 id="backupDialogTitle">نسخة احتياطية</h2>
+            <p id="backupDialogDescription"></p>
+            <div class="backup-password-fields" id="backupPasswordFields" hidden>
+                <label for="backupPassword">كلمة مرور التشفير</label>
+                <input id="backupPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password">
+                <div id="backupConfirmPasswordGroup">
+                    <label for="backupPasswordConfirm">أكد كلمة المرور</label>
+                    <input id="backupPasswordConfirm" type="password" minlength="10" maxlength="128" autocomplete="new-password">
+                </div>
+            </div>
+            <p class="backup-preview" id="backupPreview" hidden></p>
+            <p class="backup-dialog-status" id="backupDialogStatus" role="status" aria-live="polite"></p>
+            <div class="backup-dialog-actions">
+                <button class="save-button" id="backupDialogSubmit" type="submit">متابعة</button>
+                <button class="dialog-cancel" id="cancelBackupButton" type="button">إلغاء</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="cloud-restore-dialog" id="cloudRestoreDialog" aria-labelledby="cloudRestoreTitle" aria-describedby="cloudRestoreDescription">
+        <div class="cloud-restore-content">
+            <span class="backup-dialog-icon"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i></span>
+            <span class="eyebrow">راجع قبل الاستعادة</span>
+            <h2 id="cloudRestoreTitle">استعادة التقدم من السحابة</h2>
+            <p id="cloudRestoreDescription">الاستعادة هتستبدل التقدم والمهام المحفوظة على الجهاز الحالي.</p>
+            <p class="backup-preview" id="cloudRestorePreview"></p>
+            <div class="backup-dialog-actions">
+                <button class="save-button" id="confirmCloudRestore" type="button">أكّد الاستعادة</button>
+                <button class="dialog-cancel" id="cancelCloudRestore" type="button">إلغاء</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog class="cloud-restore-dialog" id="deleteCloudAccountDialog" aria-labelledby="deleteCloudAccountTitle" aria-describedby="deleteCloudAccountDescription">
+        <form class="cloud-restore-content" id="deleteCloudAccountForm">
+            <span class="delete-dialog-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+            <span class="eyebrow">حذف نهائي من Supabase</span>
+            <h2 id="deleteCloudAccountTitle">متأكد من حذف حساب المزامنة؟</h2>
+            <p id="deleteCloudAccountDescription">هيتمسح حساب المزامنة وكل التقدم السحابي واشتراكات الإشعارات. الإجراء ده ما بيتراجعش، لكنه مش هيمسح الحساب المحلي.</p>
+            <label for="cloudDeleteConfirmEmail">اكتب إيميل حساب المزامنة للتأكيد</label>
+            <input id="cloudDeleteConfirmEmail" type="email" autocomplete="off" required>
+            <p class="backup-dialog-status" id="cloudDeleteStatus" role="status" aria-live="polite"></p>
+            <div class="backup-dialog-actions">
+                <button class="delete-account-button" id="confirmCloudAccountDelete" type="submit" disabled>امسح الحساب السحابي</button>
+                <button class="dialog-cancel" id="cancelCloudAccountDelete" type="button">إلغاء</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../JS/script.js?v=motion5"></script>
+    <script src="../JS/supabase-config.js?v=cloud1"></script>
+    <script src="../JS/cloud.js?v=cloud7"></script>
+    <script src="../JS/account.js?v=account9"></script>
+    <script src="../JS/backup.js?v=backup1"></script>
+    <script src="../JS/pwa.js?v=pwa3"></script>
+</body>
+</html>

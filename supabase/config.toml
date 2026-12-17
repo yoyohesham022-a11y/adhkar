@@ -1,0 +1,5 @@
+[functions.send-reminders]
+verify_jwt = false
+
+[functions.delete-cloud-account]
+verify_jwt = false
